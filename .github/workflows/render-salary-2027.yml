@@ -1,0 +1,34 @@
+name: Render salary minimum 2027 video
+on:
+  push:
+    branches: [feature/ai-cinematic-news-workflow]
+    paths:
+      - 'remotion-salary-2027/**'
+      - '.github/workflows/render-salary-2027.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: remotion-salary-2027
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: remotion-salary-2027/package-lock.json
+      - name: Install dependencies
+        run: npm install
+      - name: Render MP4
+        run: npm run build
+      - name: Upload MP4 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: bajo-la-lupa-salario-minimo-2027
+          path: remotion-salary-2027/out/bajo-la-lupa-salario-minimo-2027.mp4
+          if-no-files-found: error
+          retention-days: 14
